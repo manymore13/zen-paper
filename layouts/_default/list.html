@@ -1,0 +1,43 @@
+{{ define "main" }}
+<div class="post-list">
+  <header class="list-header">
+    <h1 class="list-title">{{ .Title }}</h1>
+    {{- with .Description -}}
+    <p class="list-description">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  {{- if .Data.Terms -}}
+  <div class="taxonomy-cloud">
+    {{- range $name, $taxonomy := .Data.Terms -}}
+    <a href="{{ $.RelPermalink }}{{ $name | urlize }}/" class="taxonomy-item">
+      {{ $name }}
+      <span class="taxonomy-count">{{ len $taxonomy }}</span>
+    </a>
+    {{- end -}}
+  </div>
+  {{- end -}}
+
+  <div class="posts">
+    {{- range .Paginator.Pages -}}
+    <article class="post-item">
+      <a href="{{ .Permalink }}" class="post-item-link">
+        <span class="post-item-title">{{ .Title }}</span>
+        <span class="post-item-meta">
+          <span class="post-item-time">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{ i18n "readingTime" .ReadingTime }}
+          </span>
+          <span class="post-item-date">{{ .Date.Format "2006-01-02" }}</span>
+        </span>
+      </a>
+    </article>
+    {{- end -}}
+  </div>
+
+  {{- template "_internal/pagination.html" . -}}
+</div>
+{{ end }}

@@ -1,0 +1,33 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{- if .Description -}}
+<meta name="description" content="{{ .Description }}">
+{{- else -}}
+<meta name="description" content="{{ .Site.Params.description }}">
+{{- end -}}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $rss := .OutputFormats.Get "RSS" -}}
+{{- if $rss -}}
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ $rss.Permalink }}">
+{{- end -}}
+
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/chroma.css" | relURL }}">
+
+{{- if .Site.Params.enableSearch -}}
+<link rel="stylesheet" href="{{ "css/search.css" | relURL }}">
+{{- end -}}
+
+{{- if .Site.Params.favicon -}}
+<link rel="icon" type="image/png" href="{{ .Site.Params.favicon | relURL }}">
+{{- else -}}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+{{- end -}}
+
+{{- range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
+{{- end -}}
+
+{{- partial "extend_head.html" . -}}

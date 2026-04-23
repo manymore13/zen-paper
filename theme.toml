@@ -1,0 +1,10 @@
+name = "ZenPaper"
+license = "MIT"
+licenselink = "https://github.com/manymore13/zen-paper/blob/main/LICENSE"
+description = "A minimalist Hugo theme for reading and writing - 简洁优雅的 Hugo 主题"
+homepage = "https://github.com/manymore13/zen-paper"
+min_version = "0.120.0"
+tags = ["minimalist", "clean", "responsive", "dark-mode", "search", "toc", "chinese"]
+features = ["search", "toc", "code-highlight", "dark-mode", "responsive"]
+author = "manymore13"
+authorlink = "https://github.com/manymore13"

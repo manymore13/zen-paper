@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="taxonomy-page">
+  <header class="taxonomy-header">
+    <h1 class="taxonomy-title">
+      {{- if eq .Data.Singular "category" -}}
+      {{ i18n "category" }}: {{ .Title }}
+      {{- else if eq .Data.Singular "tag" -}}
+      {{ i18n "tag" }}: {{ .Title }}
+      {{- else -}}
+      {{ .Title }}
+      {{- end -}}
+    </h1>
+    <p class="taxonomy-count">{{ len .Pages }} {{ i18n "posts" }}</p>
+  </header>
+
+  <div class="posts">
+    {{- range .Pages -}}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-title">
+          <a href="{{ .Permalink }}">{{ .Title }}</a>
+        </h2>
+        <div class="entry-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </div>
+      </header>
+      {{- with .Description -}}
+      <p class="entry-summary">{{ . }}</p>
+      {{- else -}}
+      <p class="entry-summary">{{ .Summary | truncate 120 }}</p>
+      {{- end -}}
+    </article>
+    {{- end -}}
+  </div>
+</div>
+{{ end }}

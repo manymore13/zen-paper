@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="{{ if .IsHome }}home{{ else }}page{{ end }}">
+  <script>
+    (function() {
+      const stored = localStorage.getItem('color-mode');
+      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const mode = stored || preferred;
+      document.documentElement.setAttribute('data-theme', mode);
+    })();
+  </script>
+
+  {{- if and .Site.Params.enableProgressBar (ne .Type "page") -}}
+  <div class="reading-progress" id="readingProgress"></div>
+  {{- end -}}
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content">
+    {{- block "main" . }}{{- end }}
+  </main>
+
+  {{- if .Site.Params.enableBackToTop -}}
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+  {{- end -}}
+
+  {{- partial "footer.html" . -}}
+
+  <script src="{{ "js/main.js" | relURL }}"></script>
+</body>
+</html>

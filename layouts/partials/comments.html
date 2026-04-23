@@ -1,0 +1,76 @@
+{{- if and .Site.Params.enableComments (eq .Site.Params.comments.provider "giscus") -}}
+<div class="comments-section">
+  <h3 class="comments-title">{{ i18n "comments" }}</h3>
+  <div class="giscus-container" id="giscus-container"></div>
+  <script type="text/javascript">
+    (function() {
+      const giscusConfig = {
+        repo: '{{ .Site.Params.comments.giscus.repo }}',
+        repoId: '{{ .Site.Params.comments.giscus.repoID }}',
+        category: '{{ .Site.Params.comments.giscus.category }}',
+        categoryId: '{{ .Site.Params.comments.giscus.categoryID }}',
+        mapping: '{{ .Site.Params.comments.giscus.mapping }}',
+        theme: '{{ .Site.Params.comments.giscus.theme }}',
+        reactionsEnabled: {{ .Site.Params.comments.giscus.reactionsEnabled }},
+        emitMetadata: {{ .Site.Params.comments.giscus.emitMetadata }},
+        inputPosition: '{{ .Site.Params.comments.giscus.inputPosition }}',
+        lang: '{{ .Site.Params.comments.giscus.lang }}',
+        strict: {{ .Site.Params.comments.giscus.strict }},
+        loading: '{{ .Site.Params.comments.giscus.loading }}',
+        term: '{{ .Title }}'
+      };
+
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.setAttribute('data-repo', giscusConfig.repo);
+      script.setAttribute('data-repo-id', giscusConfig.repoId);
+      script.setAttribute('data-category', giscusConfig.category);
+      script.setAttribute('data-category-id', giscusConfig.categoryId);
+      script.setAttribute('data-mapping', giscusConfig.mapping);
+      script.setAttribute('data-term', giscusConfig.term);
+      script.setAttribute('data-reactions-enabled', giscusConfig.reactionsEnabled);
+      script.setAttribute('data-emit-metadata', giscusConfig.emitMetadata);
+      script.setAttribute('data-input-position', giscusConfig.inputPosition);
+      script.setAttribute('data-theme', giscusConfig.theme);
+      script.setAttribute('data-lang', giscusConfig.lang);
+      script.setAttribute('data-strict', giscusConfig.strict);
+      script.setAttribute('data-loading', giscusConfig.loading);
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      
+      const container = document.getElementById('giscus-container');
+      if (container) {
+        container.appendChild(script);
+      }
+
+      // Handle dark/light mode changes
+      function updateGiscusTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const giscusTheme = currentTheme === 'dark' ? 'dark' : 'light';
+        
+        if (window.giscus) {
+          window.giscus.setConfig({
+            theme: giscusTheme
+          });
+        }
+      }
+
+      // Listen for theme changes
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.attributeName === 'data-theme') {
+            updateGiscusTheme();
+          }
+        });
+      });
+
+      observer.observe(document.documentElement, {
+        attributes: true
+      });
+
+      // Initial theme setup
+      updateGiscusTheme();
+    })();
+  </script>
+</div>
+{{- end -}}

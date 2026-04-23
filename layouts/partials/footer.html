@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="copyright">
+      © {{ now.Year }} {{ .Site.Title | default "ZenPaper" }}
+      {{- if .Site.Params.footer.customText }}
+      · {{ .Site.Params.footer.customText }}
+      {{- end -}}
+    </p>
+    <p class="powered-by">
+      Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a>
+      &middot; Theme <a href="https://github.com/yourname/zen-paper" target="_blank" rel="noopener">ZenPaper</a>
+    </p>
+  </div>
+</footer>

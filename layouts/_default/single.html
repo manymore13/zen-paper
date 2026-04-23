@@ -1,0 +1,67 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <div class="post-meta">
+      {{- if .Site.Params.enableReadingTime -}}
+      <span class="reading-time">{{ i18n "readingTime" .ReadingTime }} · </span>
+      {{- end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- with .Params.categories -}}
+      <span class="post-categories">
+        {{- range . -}}
+        <a href="{{ "categories" | relURL }}/{{ . | urlize }}/">{{ . }}</a>
+        {{- end -}}
+      </span>
+      {{- end -}}
+    </div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Params.tags -}}
+    <div class="post-tags">
+      {{- range . -}}
+      <a href="{{ "tags" | relURL }}/{{ . | urlize }}/" class="tag">{{ . }}</a>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </header>
+
+  <div class="post-content">
+    {{- if .Site.Params.enableToc -}}
+    {{- if .TableOfContents -}}
+    {{- if ne .TableOfContents "<nav id=\"TableOfContents\"></nav>" -}}
+    <aside class="toc-sidebar">
+      <nav id="TableOfContents">
+        <h2 class="toc-title">{{ i18n "tableOfContents" }}</h2>
+        {{ .TableOfContents }}
+      </nav>
+    </aside>
+    {{- end -}}
+    {{- end -}}
+    {{- end -}}
+
+    <div class="post-body{{ if and .Site.Params.enableToc .TableOfContents }} with-toc{{ end }}">
+      {{ .Content }}
+    </div>
+  </div>
+
+  {{- if .Site.Params.enablePostNavLinks -}}
+  {{- if or .Next .Prev -}}
+  <nav class="post-nav">
+    {{- with .Prev -}}
+    <a class="post-nav-link prev" href="{{ .Permalink }}">
+      <span class="post-nav-label">{{ i18n "previous" }}</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+    {{- with .Next -}}
+    <a class="post-nav-link next" href="{{ .Permalink }}">
+      <span class="post-nav-label">{{ i18n "next" }}</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+  </nav>
+  {{- end -}}
+  {{- end -}}
+
+  {{- partial "comments.html" . -}}
+</article>
+{{ end }}
