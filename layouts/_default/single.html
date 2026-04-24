@@ -1,30 +1,39 @@
 {{ define "main" }}
 <article class="post">
-  <header class="post-header">
-    <div class="post-meta">
-      {{- if .Site.Params.enableReadingTime -}}
-      <span class="reading-time">{{ i18n "readingTime" .ReadingTime }} · </span>
-      {{- end -}}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      {{- with .Params.categories -}}
-      <span class="post-categories">
-        {{- range . -}}
-        <a href="{{ "categories" | relURL }}/{{ . | urlize }}/">{{ . }}</a>
+  <div class="post-hero">
+    <div class="post-hero-content">
+      <div class="post-meta">
+        {{- with .Params.categories -}}
+        <span class="post-meta-item post-categories">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 1.5 17V7.5a2.5 2.5 0 0 1 2.5-2.5h4.34a2.5 2.5 0 0 1 2.5 2.5v.5h7.66a2.5 2.5 0 0 1 2.5 2.5V17a2.5 2.5 0 0 1-2.5 2.5H4z"/></svg>
+          {{- range . -}}
+          <a href="{{ "categories" | relURL }}/{{ . | urlize }}/">{{ . }}</a>
+          {{- end -}}
+        </span>
         {{- end -}}
-      </span>
+        <span class="post-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </span>
+        {{- if .Site.Params.enableReadingTime -}}
+        <span class="post-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ i18n "readingTime" .ReadingTime }}
+        </span>
+        {{- end -}}
+      </div>
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{- with .Params.tags -}}
+      <div class="post-tags">
+        {{- range . -}}
+        <a href="{{ "tags" | relURL }}/{{ . | urlize }}/" class="tag">{{ . }}</a>
+        {{- end -}}
+      </div>
       {{- end -}}
     </div>
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- with .Params.tags -}}
-    <div class="post-tags">
-      {{- range . -}}
-      <a href="{{ "tags" | relURL }}/{{ . | urlize }}/" class="tag">{{ . }}</a>
-      {{- end -}}
-    </div>
-    {{- end -}}
-  </header>
+  </div>
 
-  <div class="post-content">
+  <div class="post-layout">
     {{- if .Site.Params.enableToc -}}
     {{- if .TableOfContents -}}
     {{- if ne .TableOfContents "<nav id=\"TableOfContents\"></nav>" -}}
@@ -38,7 +47,7 @@
     {{- end -}}
     {{- end -}}
 
-    <div class="post-body{{ if and .Site.Params.enableToc .TableOfContents }} with-toc{{ end }}">
+    <div class="post-body">
       {{ .Content }}
     </div>
   </div>
@@ -48,13 +57,19 @@
   <nav class="post-nav">
     {{- with .Prev -}}
     <a class="post-nav-link prev" href="{{ .Permalink }}">
-      <span class="post-nav-label">{{ i18n "previous" }}</span>
+      <span class="post-nav-label">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        {{ i18n "previous" }}
+      </span>
       <span class="post-nav-title">{{ .Title }}</span>
     </a>
     {{- end -}}
     {{- with .Next -}}
     <a class="post-nav-link next" href="{{ .Permalink }}">
-      <span class="post-nav-label">{{ i18n "next" }}</span>
+      <span class="post-nav-label">
+        {{ i18n "next" }}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
       <span class="post-nav-title">{{ .Title }}</span>
     </a>
     {{- end -}}
